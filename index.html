@@ -316,129 +316,226 @@
         font-weight: 900;
       }
 
-      /* Prévia do chat */
+      /* Prévia do chat (estilo WhatsApp, modo escuro) */
       .phone {
         position: relative;
         max-width: 360px;
-        justify-self: end;
         width: 100%;
-        border: 1px solid var(--line);
+        justify-self: end;
+        border: 1px solid #2a3942;
         border-radius: 22px;
-        background: #0d0b0f;
+        background: #0b141a;
         overflow: hidden;
         box-shadow: 0 30px 80px -30px #7c3bea66, 0 20px 60px -30px #ff950055;
+        font-family: "Segoe UI", Helvetica, Arial, sans-serif;
       }
 
-      .phone-top {
+      .wa-top {
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 14px 16px;
-        background: var(--surface-2);
-        border-bottom: 1px solid var(--line);
+        padding: 12px 14px;
+        background: #202c33;
+        color: #e9edef;
       }
 
-      .phone-top img {
-        width: 34px;
-        height: 34px;
+      .wa-top .back {
+        width: 20px;
+        height: 20px;
+        color: #aebac1;
+      }
+
+      .wa-top img {
+        width: 36px;
+        height: 36px;
         border-radius: 50%;
-        background: var(--bg);
+        background: #131016;
         padding: 5px;
         object-fit: contain;
       }
 
-      .phone-top strong {
+      .wa-top strong {
         display: block;
-        font-size: 13px;
+        font-size: 15px;
+        font-weight: 600;
       }
 
-      .phone-top span {
-        font-size: 11px;
-        color: var(--dim);
+      .wa-top span {
+        font-size: 12px;
+        color: #8696a0;
       }
 
-      .chat {
+      .wa-chat {
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        padding: 16px 14px 18px;
-        background:
-          radial-gradient(circle at 20% 10%, #7c3bea14, transparent 40%),
-          radial-gradient(circle at 90% 90%, #ff950012, transparent 40%);
+        gap: 8px;
+        padding: 12px 10px 14px;
+        background-color: #0b141a;
+        background-image:
+          radial-gradient(circle at 25% 25%, #ffffff09 1.5px, transparent 2px),
+          radial-gradient(circle at 75% 75%, #ffffff07 1px, transparent 1.5px);
+        background-size: 26px 26px, 18px 18px;
       }
 
-      .msg {
-        max-width: 92%;
-        padding: 10px 12px 8px;
-        border-radius: 4px 12px 12px 12px;
-        background: var(--surface-2);
+      .wa-day {
+        align-self: center;
+        padding: 5px 12px;
+        border-radius: 8px;
+        background: #182229;
+        color: #8696a0;
+        font-size: 12px;
+      }
+
+      .wa-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .wa-avatar {
+        width: 28px;
+        height: 28px;
+        flex: none;
+        border-radius: 50%;
+        background: #131016;
+        padding: 4px;
+        object-fit: contain;
+      }
+
+      .wa-bubble {
+        position: relative;
+        min-width: 0;
+        flex: 1;
+        padding: 4px 4px 6px;
+        border-radius: 0 8px 8px 8px;
+        background: #202c33;
+        color: #e9edef;
+        font-size: 13.5px;
+        line-height: 1.4;
+        box-shadow: 0 1px .5px #0b141a80;
+      }
+
+      .wa-bubble:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -7px;
+        border-top: 9px solid #202c33;
+        border-left: 8px solid transparent;
+      }
+
+      .wa-name {
+        display: block;
+        padding: 2px 4px 4px;
+        color: #e6a23c;
         font-size: 13px;
-        line-height: 1.45;
-        color: #e9e4ec;
+        font-weight: 600;
       }
 
-      .msg .label {
+      .wa-img {
         display: block;
-        font: 700 10px/1.4 var(--mono);
-        letter-spacing: 1px;
-        color: var(--orange-soft);
-        margin-bottom: 3px;
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 6px;
       }
 
-      .msg s {
-        color: var(--dim);
+      .wa-bubble p {
+        margin: 9px 5px 0;
       }
 
-      .msg b {
-        color: var(--green);
+      .wa-bubble b {
+        font-weight: 700;
       }
 
-      .msg .link {
-        color: #8fc7ff;
+      .wa-link {
+        color: #21c063;
         text-decoration: underline;
+        word-break: break-all;
       }
 
-      .msg time {
+      .wa-bubble time {
         display: block;
+        margin: -2px 4px 0 0;
         text-align: right;
-        font-size: 10px;
-        color: var(--dim);
-        margin-top: 2px;
+        font-size: 11px;
+        color: #8696a0;
       }
 
-      .typing {
+      .wa-fwd {
+        align-self: center;
+        flex: none;
+        width: 28px;
+        height: 28px;
+        padding: 6px;
+        border-radius: 50%;
+        background: #ffffff10;
+        color: #aebac1;
+      }
+
+      .wa-typing {
         display: inline-flex;
         gap: 4px;
-        padding: 11px 13px;
-        border-radius: 4px 12px 12px 12px;
-        background: var(--surface-2);
-        width: max-content;
+        padding: 12px 14px;
+        border-radius: 0 8px 8px 8px;
+        background: #202c33;
+        position: relative;
       }
 
-      .typing i {
-        width: 6px;
-        height: 6px;
+      .wa-typing:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -7px;
+        border-top: 9px solid #202c33;
+        border-left: 8px solid transparent;
+      }
+
+      .wa-typing i {
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
-        background: var(--dim);
-        animation: blink 1.2s infinite;
+        background: #8696a0;
+        animation: blink 1.3s infinite;
       }
 
-      .typing i:nth-child(2) { animation-delay: .2s; }
-      .typing i:nth-child(3) { animation-delay: .4s; }
+      .wa-typing i:nth-child(2) { animation-delay: .2s; }
+      .wa-typing i:nth-child(3) { animation-delay: .4s; }
 
       @keyframes blink {
-        0%, 60%, 100% { opacity: .3; }
-        30% { opacity: 1; }
+        0%, 60%, 100% { opacity: .3; transform: translateY(0); }
+        30% { opacity: 1; transform: translateY(-2px); }
+      }
+
+      .wa-top .typing-status {
+        color: #21c063;
+      }
+
+      .wa-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 12px;
+        background: #202c33;
+        color: #8696a0;
+        font-size: 12px;
+      }
+
+      .wa-bottom svg {
+        width: 14px;
+        height: 14px;
       }
 
       .phone-note {
         margin: 0;
         padding: 9px 14px;
-        border-top: 1px solid var(--line);
+        border-top: 1px solid #2a3942;
+        background: #111b21;
         font: 9px/1.4 var(--mono);
         letter-spacing: .8px;
         text-transform: uppercase;
-        color: var(--dim);
+        color: #8696a0;
         text-align: center;
       }
 
@@ -1059,31 +1156,39 @@
           </ul>
         </div>
 
-        <!-- Prévia de como as ofertas chegam (exemplo ilustrativo) -->
-        <div class="phone" aria-label="Exemplo de como as ofertas chegam no grupo" role="img">
-          <div class="phone-top">
+        <!-- Prévia de como as ofertas chegam no WhatsApp (exemplo ilustrativo) -->
+        <div class="phone" role="img" aria-label="Exemplo de como as ofertas chegam no grupo do WhatsApp">
+          <div class="wa-top" aria-hidden="true">
+            <svg class="i back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
             <img alt="" src="images/logo-icone.png" />
             <div>
               <strong>Descontaê | Achadinhos</strong>
-              <span>grupo de ofertas</span>
+              <span class="typing-status">Descontaê está digitando…</span>
             </div>
           </div>
-          <div class="chat" aria-hidden="true">
-            <div class="msg">
-              <span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></svg> ACHADINHO DO DIA</span>
-              Kit potes herméticos 10 peças<br />
-              <s>R$ 129,90</s> por <b>R$ 59,90</b><br />
-              <span class="link">link da loja <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></span>
-              <time>09:12</time>
+          <div class="wa-chat" aria-hidden="true">
+            <span class="wa-day">Hoje</span>
+            <div class="wa-row">
+              <img class="wa-avatar" alt="" src="images/logo-icone.png" />
+              <div class="wa-bubble">
+                <span class="wa-name">Descontaê</span>
+                <img class="wa-img" alt="" src="images/grupo-lar.jpg" />
+                <p><b>💡 O toque final da sua sala</b></p>
+                <p>Luminária De Chão Moderna Cúpula Preta Para Sala E Quarto</p>
+                <p>De R$ 189 | Por <b>R$ 97</b> 💵</p>
+                <p>🛒 Achado na Shopee<br />👉 <span class="wa-link">https://s.shopee.com.br/exemplo</span></p>
+                <time>10:51</time>
+              </div>
+              <svg class="i wa-fwd" viewBox="0 0 24 24"><path d="M14 6l6 6-6 6" /><path d="M20 12H10a6 6 0 0 0-6 6" /></svg>
             </div>
-            <div class="msg">
-              <span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></svg> RELÂMPAGO</span>
-              Fone Bluetooth com cancelamento de ruído<br />
-              <s>R$ 249,00</s> por <b>R$ 119,00</b><br />
-              <span class="link">link da loja <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></span>
-              <time>11:40</time>
+            <div class="wa-row">
+              <img class="wa-avatar" alt="" src="images/logo-icone.png" />
+              <div class="wa-typing"><i></i><i></i><i></i></div>
             </div>
-            <div class="typing"><i></i><i></i><i></i></div>
+          </div>
+          <div class="wa-bottom" aria-hidden="true">
+            <svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+            Somente admins podem enviar mensagens
           </div>
           <p class="phone-note">Exemplo ilustrativo · preços variam</p>
         </div>
