@@ -361,39 +361,119 @@
         line-height: 1.5;
       }
 
-      dialog {
-        border: 1px solid #524064;
-        background: #21192b;
-        color: white;
-        border-radius: 14px;
-        width: min(90vw,380px);
-        padding: 24px;
+      /* Categorias de cada grupo */
+      .group {
+        display: flex;
+        flex-direction: column;
       }
 
-      dialog::backdrop {
-        background: #000a;
+      .cats {
+        list-style: none;
+        margin: 0;
+        padding: 12px 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        background: #1d1820;
+        flex: 1;
+        align-content: flex-start;
       }
 
-      dialog h3 {
-        margin: 0 0 10px;
+      .cats li {
+        font: 9px/1.3 ui-monospace, monospace;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #d3cdd7;
+        border: 1px solid #ffffff1f;
+        padding: 5px 8px;
+        border-radius: 999px;
       }
 
-      dialog p {
-        color: #cfc5d8;
-        line-height: 1.6;
+      .hook {
+        flex-basis: 100%;
+        margin: 4px 0 0;
+        font-size: 12px;
+        line-height: 1.4;
+        color: #ffac43;
       }
 
-      dialog button {
-        background: #ff9700;
-        color: #1a101d;
-        border: 0;
-        padding: 12px 20px;
-        border-radius: 5px;
-        font-weight: 700;
-        cursor: pointer;
+      .tech .hook {
+        color: #c29af8;
+      }
+
+      /* Segurança */
+      .safety {
+        margin: 32px 0 0;
+        padding: 22px 20px;
+        border: 1px solid #302932;
+        border-radius: 13px;
+        background: #1a161d;
+      }
+
+      .safety h3 {
+        margin: 0 0 16px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .safety ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .safety li {
+        display: flex;
+        gap: 11px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #b9b0bf;
+      }
+
+      .safety li strong {
+        display: block;
+        color: #f8f7fa;
+        margin-bottom: 2px;
+      }
+
+      .ic {
+        flex: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .ic.ok {
+        background: #b4f78522;
+        color: #b4f785;
+      }
+
+      .ic.no {
+        background: #ff5a5a22;
+        color: #ff7a7a;
+      }
+
+      .ic.info {
+        background: #7c3bea33;
+        color: #c29af8;
       }
 
       @media(max-width:700px) {
+        .safety ul {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
         main {
           max-width: 480px;
           padding: 0 22px;
@@ -479,7 +559,7 @@
         </h1>
         <div class="intro-desc">
           <span class="micro">01—<span id="count2">02</span></span>
-          <p>Achadinhos, descontos e cupons dos seus nichos favoritos, direto no seu WhatsApp.</p>
+          <p>Todo dia garimpamos as melhores promoções da internet e mandamos direto no seu WhatsApp. Achadinho bom acaba rápido — no grupo ele chega primeiro.</p>
         </div>
       </section>
 
@@ -494,15 +574,23 @@
               <span class="tag status"><span class="dot"></span> Grupo</span>
             </div>
             <div class="content">
-              <h2>Achados para o Lar</h2>
-              <p>Decoração, organização, cozinha e achadinhos para transformar sua casa gastando menos.</p>
+              <h2>Achadinhos para seu Lar</h2>
+              <p>A missão aqui é deixar a sua casa linda gastando pouco.</p>
             </div>
           </div>
-          <a class="join" href="https://chat.whatsapp.com/LOCOwYWdhVv2HArxDI9Aln?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Entrar no grupo Achados para o Lar">
+          <ul class="cats" aria-label="O que você encontra no grupo">
+            <li>Decoração</li>
+            <li>Cozinha</li>
+            <li>Organização</li>
+            <li>Utilidades domésticas</li>
+            <li>E muito mais</li>
+            <li class="hook">Achadinho bom acaba rápido — aqui ele chega primeiro.</li>
+          </ul>
+          <a class="join" href="https://chat.whatsapp.com/LOCOwYWdhVv2HArxDI9Aln?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Entrar no grupo Achadinhos para seu Lar">
             Entrar no grupo <span class="arrow" aria-hidden="true">→</span>
           </a>
           <div class="group-foot">
-            <span>Curadoria Descontaê</span>
+            <span>Ofertas todos os dias</span>
             <span>Acesso gratuito</span>
           </div>
         </article>
@@ -517,19 +605,47 @@
             </div>
             <div class="content">
               <h2>Ofertas Tech</h2>
-              <p>Eletrônicos, celulares, games e acessórios com ofertas para quem ama tecnologia.</p>
+              <p>A missão aqui é te ajudar a ter a tecnologia que você quer pagando bem menos.</p>
             </div>
           </div>
+          <ul class="cats" aria-label="O que você encontra no grupo">
+            <li>Celulares</li>
+            <li>Fones</li>
+            <li>Notebooks</li>
+            <li>Games</li>
+            <li>Smartwatches</li>
+            <li>Acessórios</li>
+            <li class="hook">Oferta tech boa esgota rápido — aqui ela chega primeiro.</li>
+          </ul>
           <a class="join" href="https://chat.whatsapp.com/KT9Q3pWwPSYBCJ3Hi8jOq5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Entrar no grupo Ofertas Tech">
             Entrar no grupo <span class="arrow" aria-hidden="true">→</span>
           </a>
           <div class="group-foot">
-            <span>Curadoria Descontaê</span>
+            <span>Ofertas todos os dias</span>
             <span>Acesso gratuito</span>
           </div>
         </article>
 
         <!-- Para criar outro nicho, duplique um article, altere o conteúdo e atualize a contagem no cabeçalho. -->
+      </section>
+
+      <!-- Segurança -->
+      <section class="safety" aria-labelledby="safety-title">
+        <h3 id="safety-title"><span class="ic ok" aria-hidden="true">🔒</span> Pra sua segurança</h3>
+        <ul>
+          <li>
+            <span class="ic ok" aria-hidden="true">✓</span>
+            <div><strong>Ofertas conferidas</strong>Só postamos promoções verificadas, de lojas conhecidas.</div>
+          </li>
+          <li>
+            <span class="ic no" aria-hidden="true">✕</span>
+            <div><strong>Nada de mensagem no privado</strong>Ninguém da administração chama no privado. Recebeu mensagem assim? É golpe!</div>
+          </li>
+          <li>
+            <span class="ic info" aria-hidden="true">i</span>
+            <div><strong>A gente não vende nada</strong>Só mostramos onde está o melhor preço. A compra é feita direto na loja.</div>
+          </li>
+        </ul>
       </section>
 
       <!-- Novos grupos -->
