@@ -4,22 +4,52 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#131016" />
-    <meta name="description" content="Escolha seu grupo Descontaê e receba achadinhos e ofertas no WhatsApp." />
-    <title>Descontaê | Escolha seu grupo</title>
+    <title>Descontaê | Grupos de ofertas no WhatsApp</title>
+    <meta name="description" content="Achadinhos e promoções conferidas todos os dias, direto no seu WhatsApp. Escolha seu grupo Descontaê e entre grátis." />
+    <link rel="icon" type="image/png" href="images/logo-icone.png" />
+
+    <!-- Prévia do link quando compartilhado (WhatsApp, Instagram, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Descontaê" />
+    <meta property="og:title" content="Descontaê | Grupos de ofertas no WhatsApp" />
+    <meta property="og:description" content="Achadinhos e promoções conferidas todos os dias. Entre grátis!" />
+    <!-- Quando o site estiver no ar, troque pelo endereço completo da imagem, ex.: https://seudominio.com.br/images/grupo-lar.jpg -->
+    <meta property="og:image" content="images/grupo-lar.jpg" />
+
     <style>
+      /* ========== Base ========== */
+      :root {
+        --bg: #131016;
+        --surface: #1a161d;
+        --surface-2: #211b25;
+        --line: #302932;
+        --text: #f8f7fa;
+        --muted: #b9b0bf;
+        --dim: #a39aa8;
+        --orange: #ff9700;
+        --orange-soft: #ffac43;
+        --purple: #7138cc;
+        --purple-soft: #c29af8;
+        --green: #b4f785;
+        --ink: #1a101d;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
       * {
         box-sizing: border-box;
       }
 
       html {
         color-scheme: dark;
+        scroll-behavior: smooth;
       }
 
       body {
         margin: 0;
-        background: #131016;
-        color: #f8f7fa;
-        font-family: Arial,Helvetica,sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Arial, Helvetica, sans-serif;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -29,12 +59,96 @@
         margin: auto;
       }
 
+      img {
+        max-width: 100%;
+      }
+
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid white;
+        outline-offset: 3px;
+      }
+
+      .micro {
+        font: 10px/1.5 var(--mono);
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        color: #a49ba9;
+      }
+
+      .dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background: var(--orange);
+        border-radius: 50%;
+        box-shadow: 0 0 12px #ff980066;
+      }
+
+      .live {
+        background: var(--green);
+        box-shadow: 0 0 0 0 #b4f78599;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        70% { box-shadow: 0 0 0 7px #b4f78500; }
+        100% { box-shadow: 0 0 0 0 #b4f78500; }
+      }
+
+      .section-head {
+        margin: 0 0 22px;
+      }
+
+      .section-head .micro {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .section-head .micro:before {
+        content: '';
+        width: 22px;
+        height: 1px;
+        background: var(--orange);
+      }
+
+      .section-head h2 {
+        margin: 10px 0 0;
+        font-size: clamp(28px, 6vw, 42px);
+        line-height: .95;
+        letter-spacing: -.05em;
+        text-transform: uppercase;
+        font-weight: 900;
+      }
+
+      section + section {
+        margin-top: 72px;
+      }
+
+      .hero + section {
+        margin-top: 0;
+      }
+
+      /* Ícones em linha */
+      .i {
+        width: 1.1em;
+        height: 1.1em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        vertical-align: -.2em;
+      }
+
+      /* ========== Cabeçalho ========== */
       header {
         height: 79px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid #302932;
+        border-bottom: 1px solid var(--line);
       }
 
       .brand {
@@ -54,50 +168,44 @@
         height: auto;
       }
 
-      .micro {
-        font: 10px/1.5 ui-monospace,monospace;
-        letter-spacing: 1.8px;
-        text-transform: uppercase;
-        color: #a49ba9;
-      }
-
-      .header-label {
-        color: #c9c1cc;
-        display: flex;
+      .header-cta {
+        display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
+        padding: 9px 14px;
+        border: 1px solid #ffffff24;
+        border-radius: 999px;
+        color: var(--text);
+        text-decoration: none;
+        font: 700 10px/1 var(--mono);
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        transition: border-color .2s, background .2s;
       }
 
-      .dot {
-        display: inline-block;
-        width: 6px;
-        height: 6px;
-        background: #ff9800;
-        border-radius: 50%;
-        box-shadow: 0 0 12px #ff980066;
+      .header-cta:hover {
+        border-color: var(--orange);
+        background: #ff970014;
       }
 
-      .intro {
-        padding: 32px 0 30px;
+      /* ========== Hero ========== */
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 40px;
+        align-items: center;
+        padding: 44px 0 52px;
       }
 
-      .intro .micro {
+      .hero .eyebrow {
         display: flex;
         align-items: center;
         gap: 10px;
-        color: #a49ba9;
-      }
-
-      .intro .micro:before {
-        content: '';
-        width: 22px;
-        height: 1px;
-        background: #ff9800;
       }
 
       h1 {
-        margin: 15px 0 12px;
-        font-size: clamp(43px,10.9vw,86px);
+        margin: 16px 0 18px;
+        font-size: clamp(46px, 10.9vw, 92px);
         line-height: .92;
         letter-spacing: -.065em;
         font-weight: 900;
@@ -105,9 +213,15 @@
       }
 
       h1 .outline {
-        color: transparent;
-        -webkit-text-stroke: 1px #a59da9;
         display: block;
+        color: #a59da9;
+      }
+
+      @supports (-webkit-text-stroke: 1px #a59da9) {
+        h1 .outline {
+          color: transparent;
+          -webkit-text-stroke: 1px #a59da9;
+        }
       }
 
       h1 .solid {
@@ -117,76 +231,269 @@
       }
 
       h1 .solid:after {
-        position: absolute;
         content: '';
-        height: 4px;
+        position: absolute;
         left: 0;
         right: 0;
         bottom: 0;
-        background: linear-gradient(90deg,#7c3bea,#ff9500);
+        height: 4px;
+        background: linear-gradient(90deg, #7c3bea, #ff9500);
       }
 
-      .intro-desc {
+      .hero-text {
+        margin: 0 0 24px;
+        max-width: 470px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .hero-text strong {
+        color: var(--text);
+      }
+
+      .hero-actions {
         display: flex;
-        align-items: flex-start;
-        gap: 14px;
-        margin-top: 12px;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
       }
 
-      .intro-desc .micro {
-        padding-top: 4px;
-        white-space: nowrap;
-        color: #ffac43;
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 18px 15px 20px;
+        border-radius: 8px;
+        background: var(--orange);
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 900;
+        font-size: 13px;
+        letter-spacing: .6px;
+        text-transform: uppercase;
+        transition: filter .2s, transform .2s;
       }
 
-      .intro-desc .micro:before {
-        display: none;
+      .btn:hover {
+        filter: brightness(1.1);
+        transform: translateY(-2px);
       }
 
-      .intro-desc p {
-        margin: 0;
-        color: #b9b0bf;
-        font-size: 14px;
-        line-height: 1.5;
+      .btn.purple {
+        background: var(--purple);
+        color: white;
+      }
+
+      .btn svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+
+      .perks {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin: 22px 0 0;
+        padding: 0;
+      }
+
+      .perks li {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font: 11px/1.4 var(--mono);
+        letter-spacing: .8px;
+        text-transform: uppercase;
+        color: #cfc5d8;
+      }
+
+      .perks li:before {
+        content: '✓';
+        color: var(--green);
+        font-weight: 900;
+      }
+
+      /* Prévia do chat */
+      .phone {
+        position: relative;
         max-width: 360px;
+        justify-self: end;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: #0d0b0f;
+        overflow: hidden;
+        box-shadow: 0 30px 80px -30px #7c3bea66, 0 20px 60px -30px #ff950055;
       }
 
+      .phone-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .phone-top img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--bg);
+        padding: 5px;
+        object-fit: contain;
+      }
+
+      .phone-top strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .phone-top span {
+        font-size: 11px;
+        color: var(--dim);
+      }
+
+      .chat {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px 14px 18px;
+        background:
+          radial-gradient(circle at 20% 10%, #7c3bea14, transparent 40%),
+          radial-gradient(circle at 90% 90%, #ff950012, transparent 40%);
+      }
+
+      .msg {
+        max-width: 92%;
+        padding: 10px 12px 8px;
+        border-radius: 4px 12px 12px 12px;
+        background: var(--surface-2);
+        font-size: 13px;
+        line-height: 1.45;
+        color: #e9e4ec;
+      }
+
+      .msg .label {
+        display: block;
+        font: 700 10px/1.4 var(--mono);
+        letter-spacing: 1px;
+        color: var(--orange-soft);
+        margin-bottom: 3px;
+      }
+
+      .msg s {
+        color: var(--dim);
+      }
+
+      .msg b {
+        color: var(--green);
+      }
+
+      .msg .link {
+        color: #8fc7ff;
+        text-decoration: underline;
+      }
+
+      .msg time {
+        display: block;
+        text-align: right;
+        font-size: 10px;
+        color: var(--dim);
+        margin-top: 2px;
+      }
+
+      .typing {
+        display: inline-flex;
+        gap: 4px;
+        padding: 11px 13px;
+        border-radius: 4px 12px 12px 12px;
+        background: var(--surface-2);
+        width: max-content;
+      }
+
+      .typing i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--dim);
+        animation: blink 1.2s infinite;
+      }
+
+      .typing i:nth-child(2) { animation-delay: .2s; }
+      .typing i:nth-child(3) { animation-delay: .4s; }
+
+      @keyframes blink {
+        0%, 60%, 100% { opacity: .3; }
+        30% { opacity: 1; }
+      }
+
+      .phone-note {
+        margin: 0;
+        padding: 9px 14px;
+        border-top: 1px solid var(--line);
+        font: 9px/1.4 var(--mono);
+        letter-spacing: .8px;
+        text-transform: uppercase;
+        color: var(--dim);
+        text-align: center;
+      }
+
+      /* ========== Grupos ========== */
       .groups {
         display: grid;
-        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 25px;
+        scroll-margin-top: 20px;
       }
 
       .group {
         min-width: 0;
+        display: flex;
+        flex-direction: column;
+        border-radius: 13px;
+        transition: transform .25s;
+      }
+
+      .group:hover {
+        transform: translateY(-4px);
       }
 
       .visual {
-        height: clamp(260px,75vw,350px);
+        height: clamp(260px, 75vw, 350px);
         position: relative;
-        isolation: isolate;
         background: #28222c;
         overflow: hidden;
         border-radius: 13px 13px 0 0;
       }
 
-      .visual .fallback,.visual .photo {
+      .visual .photo {
         position: absolute;
         inset: 0;
-        background-size: cover;
-        background-position: center;
-        z-index: -2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .6s;
+      }
+
+      .group:hover .photo {
+        transform: scale(1.04);
       }
 
       .visual:after {
         content: '';
         position: absolute;
         inset: 0;
-        z-index: -1;
-        background: linear-gradient(180deg,rgba(11,9,12,.34),transparent 30%,rgba(12,10,14,.28) 50%,rgba(12,10,14,.98) 100%);
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(11, 9, 12, .34), transparent 30%, rgba(12, 10, 14, .28) 50%, rgba(12, 10, 14, .98) 100%);
       }
 
       .meta {
+        position: relative;
+        z-index: 2;
         display: flex;
         justify-content: space-between;
         gap: 8px;
@@ -198,28 +505,27 @@
         border: 1px solid #ffffff19;
         padding: 6px 8px;
         border-radius: 5px;
-        font: 9px/1.3 ui-monospace,monospace;
+        font: 9px/1.3 var(--mono);
         letter-spacing: 1.15px;
         color: #f1edf4;
         text-transform: uppercase;
         backdrop-filter: blur(6px);
       }
 
-      .status .dot {
-        margin-right: 5px;
+      .tag .dot {
         width: 5px;
         height: 5px;
-        background: #b4f785;
+        margin-right: 5px;
       }
 
       .content {
         position: absolute;
+        z-index: 2;
         bottom: 0;
         padding: 18px 16px 20px;
-        max-width: 100%;
       }
 
-      h2 {
+      .content h3 {
         font-size: 26px;
         line-height: 1;
         letter-spacing: -.045em;
@@ -229,56 +535,89 @@
       }
 
       .content p {
-        font-size: 13px;
+        font-size: 14px;
         line-height: 1.5;
         color: #d3cdd7;
         margin: 0;
-        max-width: 340px;
+        max-width: 360px;
+      }
+
+      .cats {
+        list-style: none;
+        margin: 0;
+        padding: 12px 14px 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-content: flex-start;
+        background: var(--surface);
+        flex: 1;
+      }
+
+      .cats li {
+        font: 9px/1.3 var(--mono);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #d3cdd7;
+        border: 1px solid #ffffff1f;
+        padding: 5px 8px;
+        border-radius: 999px;
+      }
+
+      .cats .hook {
+        flex-basis: 100%;
+        border: 0;
+        padding: 6px 0 0;
+        font: 13px/1.4 Arial, Helvetica, sans-serif;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--orange-soft);
+      }
+
+      .tech .cats .hook {
+        color: var(--purple-soft);
       }
 
       .join {
-        width: 100%;
-        border: 0;
-        cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: 14px 16px;
-        min-height: 57px;
-        color: #1a101d;
-        background: #ff9700;
+        min-height: 60px;
+        color: var(--ink);
+        background: var(--orange);
         font-weight: 900;
         letter-spacing: .6px;
         text-transform: uppercase;
-        font-size: 12px;
+        font-size: 13px;
         text-decoration: none;
-        text-align: left;
-        transition: filter .2s,transform .2s;
+        border-radius: 0 0 13px 13px;
+        transition: filter .2s;
       }
 
       .join:hover {
         filter: brightness(1.13);
       }
 
-      .join:focus-visible {
-        outline: 3px solid white;
-        outline-offset: 3px;
-      }
-
       .tech .join {
-        background: #7138cc;
+        background: var(--purple);
         color: white;
       }
 
       .arrow {
-        width: 32px;
-        height: 32px;
-        background: #1a101d;
+        width: 34px;
+        height: 34px;
+        background: var(--ink);
         border-radius: 50%;
         display: grid;
         place-items: center;
-        color: #ff9700;
+        color: var(--orange);
         font-size: 19px;
+        transition: transform .2s;
+      }
+
+      .join:hover .arrow {
+        transform: translateX(3px);
       }
 
       .tech .arrow {
@@ -289,10 +628,9 @@
       .group-foot {
         padding: 12px 2px 0;
         display: flex;
-        align-items: center;
         justify-content: space-between;
-        color: #a39aa8;
-        font: 9px/1.6 ui-monospace,monospace;
+        color: var(--dim);
+        font: 9px/1.6 var(--mono);
         letter-spacing: .7px;
         text-transform: uppercase;
       }
@@ -303,7 +641,7 @@
         align-items: center;
         gap: 14px;
         padding: 17px 15px;
-        margin: 29px 0 35px;
+        margin-top: 25px;
         border-radius: 10px;
       }
 
@@ -314,7 +652,7 @@
         height: 39px;
         border-radius: 50%;
         background: #271a36;
-        color: #c29af8;
+        color: var(--purple-soft);
         font-size: 25px;
         flex: none;
       }
@@ -328,19 +666,211 @@
 
       .future p {
         margin: 0;
-        font-size: 12px;
+        font-size: 13px;
         line-height: 1.4;
-        color: #a9a0ad;
+        color: var(--dim);
       }
 
+      /* ========== Como funciona ========== */
+      .steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        counter-reset: step;
+      }
+
+      .steps li {
+        position: relative;
+        padding: 22px 20px 22px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--surface);
+        counter-increment: step;
+      }
+
+      .steps li:before {
+        content: '0' counter(step);
+        display: block;
+        font: 900 34px/1 Arial, Helvetica, sans-serif;
+        letter-spacing: -.05em;
+        background: linear-gradient(90deg, #a874ff, #ff9500);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 14px;
+      }
+
+      .steps h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: .3px;
+      }
+
+      .steps p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      /* ========== Segurança ========== */
+      .safety {
+        padding: 26px 22px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: linear-gradient(135deg, #1d1722, var(--surface));
+      }
+
+      .safety .section-head {
+        margin-bottom: 20px;
+      }
+
+      .safety ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .safety li {
+        display: flex;
+        gap: 12px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .safety li strong {
+        display: block;
+        color: var(--text);
+        margin-bottom: 2px;
+      }
+
+      .ic {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .ic.ok { background: #b4f78522; color: var(--green); }
+      .ic.no { background: #ff5a5a22; color: #ff7a7a; }
+      .ic.info { background: #7c3bea33; color: var(--purple-soft); font-family: Georgia, serif; font-style: italic; }
+
+      /* ========== FAQ ========== */
+      .faq {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+        gap: 30px;
+        align-items: start;
+      }
+
+      .faq-list {
+        border-top: 1px solid var(--line);
+      }
+
+      .faq details {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .faq summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 2px;
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq summary:after {
+        content: '+';
+        flex: none;
+        width: 26px;
+        height: 26px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 1px solid #ffffff24;
+        color: var(--orange-soft);
+        font-weight: 400;
+        font-size: 18px;
+        transition: transform .2s;
+      }
+
+      .faq details[open] summary:after {
+        transform: rotate(45deg);
+      }
+
+      .faq details p {
+        margin: 0 0 18px;
+        padding-right: 40px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      /* ========== Chamada final ========== */
+      .final {
+        position: relative;
+        overflow: hidden;
+        padding: 44px 28px;
+        border-radius: 16px;
+        text-align: center;
+        background:
+          radial-gradient(circle at 0% 0%, #7c3bea55, transparent 50%),
+          radial-gradient(circle at 100% 100%, #ff950044, transparent 50%),
+          var(--surface-2);
+        border: 1px solid #3a2f42;
+      }
+
+      .final h2 {
+        margin: 12px auto 12px;
+        max-width: 640px;
+        font-size: clamp(30px, 6.5vw, 52px);
+        line-height: .95;
+        letter-spacing: -.05em;
+        text-transform: uppercase;
+        font-weight: 900;
+      }
+
+      .final p {
+        margin: 0 auto 24px;
+        max-width: 440px;
+        color: #cfc5d8;
+        line-height: 1.6;
+      }
+
+      .final .hero-actions {
+        justify-content: center;
+      }
+
+      /* ========== Rodapé ========== */
       footer {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
         justify-content: space-between;
         align-items: center;
+        margin-top: 60px;
         padding: 19px 0 25px;
-        border-top: 1px solid #302932;
+        border-top: 1px solid var(--line);
       }
 
       .footer-logo {
@@ -356,185 +886,139 @@
 
       footer small {
         flex-basis: 100%;
-        font-size: 10px;
-        color: #a39aa8;
-        line-height: 1.5;
+        font-size: 11px;
+        color: var(--dim);
+        line-height: 1.6;
       }
 
-      /* Categorias de cada grupo */
-      .group {
-        display: flex;
-        flex-direction: column;
+      /* ========== Botão fixo (celular) ========== */
+      .sticky {
+        display: none;
       }
 
-      .cats {
-        list-style: none;
-        margin: 0;
-        padding: 12px 14px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        background: #1d1820;
-        flex: 1;
-        align-content: flex-start;
+      /* ========== Animação de entrada ========== */
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity .6s ease, transform .6s ease;
       }
 
-      .cats li {
-        font: 9px/1.3 ui-monospace, monospace;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        color: #d3cdd7;
-        border: 1px solid #ffffff1f;
-        padding: 5px 8px;
-        border-radius: 999px;
+      .js .reveal.in {
+        opacity: 1;
+        transform: none;
       }
 
-      .hook {
-        flex-basis: 100%;
-        margin: 4px 0 0;
-        font-size: 12px;
-        line-height: 1.4;
-        color: #ffac43;
-      }
-
-      .tech .hook {
-        color: #c29af8;
-      }
-
-      /* Segurança */
-      .safety {
-        margin: 32px 0 0;
-        padding: 22px 20px;
-        border: 1px solid #302932;
-        border-radius: 13px;
-        background: #1a161d;
-      }
-
-      .safety h3 {
-        margin: 0 0 16px;
-        font-size: 13px;
-        text-transform: uppercase;
-        letter-spacing: .5px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .safety ul {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .safety li {
-        display: flex;
-        gap: 11px;
-        font-size: 13px;
-        line-height: 1.5;
-        color: #b9b0bf;
-      }
-
-      .safety li strong {
-        display: block;
-        color: #f8f7fa;
-        margin-bottom: 2px;
-      }
-
-      .ic {
-        flex: none;
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        font-size: 13px;
-        font-weight: 900;
-      }
-
-      .ic.ok {
-        background: #b4f78522;
-        color: #b4f785;
-      }
-
-      .ic.no {
-        background: #ff5a5a22;
-        color: #ff7a7a;
-      }
-
-      .ic.info {
-        background: #7c3bea33;
-        color: #c29af8;
-      }
-
-      @media(max-width:700px) {
-        .safety ul {
+      /* ========== Responsivo ========== */
+      @media (max-width: 860px) {
+        .hero {
           grid-template-columns: 1fr;
-          gap: 14px;
+          padding: 32px 0 40px;
         }
+
+        .phone {
+          justify-self: center;
+        }
+
+        .faq {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+      }
+
+      @media (max-width: 700px) {
         main {
           max-width: 480px;
-          padding: 0 22px;
+          padding: 0 20px;
         }
+
         header {
           height: 67px;
         }
-        .groups {
+
+        .header-cta {
+          display: none;
+        }
+
+        .hero {
+          gap: 32px;
+        }
+
+        .hero-actions .btn {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .groups,
+        .steps,
+        .safety ul {
           grid-template-columns: 1fr;
-          gap: 24px;
         }
-        .intro {
-          padding: 28px 0 25px;
+
+        .groups {
+          gap: 32px;
         }
+
         .visual {
           height: 290px;
         }
-      }
 
-      @media(prefers-reduced-motion:reduce) {
-        * {
-          transition: none!important;
+        section + section {
+          margin-top: 56px;
+        }
+
+        .final {
+          padding: 36px 20px;
+        }
+
+        footer {
+          padding-bottom: 96px;
+        }
+
+        .sticky {
+          display: flex;
+          position: fixed;
+          left: 12px;
+          right: 12px;
+          bottom: 12px;
+          z-index: 10;
+          justify-content: center;
+          align-items: center;
+          gap: 10px;
+          padding: 16px;
+          border-radius: 10px;
+          background: var(--orange);
+          color: var(--ink);
+          font-weight: 900;
+          font-size: 13px;
+          letter-spacing: .6px;
+          text-transform: uppercase;
+          text-decoration: none;
+          box-shadow: 0 12px 30px -8px #000c;
+          transition: transform .3s, opacity .3s;
+        }
+
+        .sticky.hide {
+          transform: translateY(140%);
+          opacity: 0;
+          pointer-events: none;
         }
       }
 
-      .visual .fallback {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        display: block;
-      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
 
-      .visual {
-        isolation: auto;
-      }
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          transition: none !important;
+        }
 
-      .visual .fallback {
-        z-index: 0;
-      }
-
-      .visual:after {
-        z-index: 1;
-        pointer-events: none;
-      }
-
-      .visual .meta,.visual .content {
-        z-index: 2;
-      }
-
-      .visual .meta {
-        position: relative;
-      }
-
-      h1 .outline {
-        color: #a59da9;
-      }
-
-      @supports (-webkit-text-stroke:1px #a59da9) {
-        h1 .outline {
-          color: transparent;
+        .js .reveal {
+          opacity: 1;
+          transform: none;
         }
       }
     </style>
@@ -547,91 +1031,173 @@
           <img class="mark" alt="" src="images/logo-icone.png" />
           <img class="word" alt="Descontaê" src="images/logo-texto.png" />
         </div>
-        <div class="header-label micro"><span class="dot"></span> OFERTAS</div>
+        <a class="header-cta" href="#grupos"><span class="dot live"></span> Entrar grátis</a>
       </header>
 
-      <!-- Introdução -->
-      <section class="intro">
-        <div class="micro">Seleção de grupos · <span id="count">02 canais</span></div>
-        <h1>
-          <span class="outline">Escolha</span>
-          <span class="solid">seu grupo.</span>
-        </h1>
-        <div class="intro-desc">
-          <span class="micro">01—<span id="count2">02</span></span>
-          <p>Todo dia garimpamos as melhores promoções da internet e mandamos direto no seu WhatsApp. Achadinho bom acaba rápido — no grupo ele chega primeiro.</p>
+      <!-- Hero -->
+      <section class="hero">
+        <div>
+          <div class="micro eyebrow"><span class="dot live"></span> Grupos de ofertas no WhatsApp</div>
+          <h1>
+            <span class="outline">Escolha</span>
+            <span class="solid">seu grupo.</span>
+          </h1>
+          <p class="hero-text">
+            Todo dia garimpamos as <strong>melhores promoções da internet</strong> e mandamos direto no seu WhatsApp.
+            Achadinho bom acaba rápido — no grupo ele chega primeiro.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#grupos">
+              Ver os grupos
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+            </a>
+          </div>
+          <ul class="perks">
+            <li>100% gratuito</li>
+            <li>Ofertas conferidas</li>
+            <li>Saia quando quiser</li>
+          </ul>
+        </div>
+
+        <!-- Prévia de como as ofertas chegam (exemplo ilustrativo) -->
+        <div class="phone" aria-label="Exemplo de como as ofertas chegam no grupo" role="img">
+          <div class="phone-top">
+            <img alt="" src="images/logo-icone.png" />
+            <div>
+              <strong>Descontaê | Achadinhos</strong>
+              <span>grupo de ofertas</span>
+            </div>
+          </div>
+          <div class="chat" aria-hidden="true">
+            <div class="msg">
+              <span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></svg> ACHADINHO DO DIA</span>
+              Kit potes herméticos 10 peças<br />
+              <s>R$ 129,90</s> por <b>R$ 59,90</b><br />
+              <span class="link">link da loja <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></span>
+              <time>09:12</time>
+            </div>
+            <div class="msg">
+              <span class="label"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></svg> RELÂMPAGO</span>
+              Fone Bluetooth com cancelamento de ruído<br />
+              <s>R$ 249,00</s> por <b>R$ 119,00</b><br />
+              <span class="link">link da loja <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></span>
+              <time>11:40</time>
+            </div>
+            <div class="typing"><i></i><i></i><i></i></div>
+          </div>
+          <p class="phone-note">Exemplo ilustrativo · preços variam</p>
         </div>
       </section>
 
       <!-- Grupos -->
-      <section class="groups" id="groups" aria-label="Grupos de ofertas">
-        <!-- Grupo 01: Achadinhos (casa & utilidades) -->
-        <article class="group home" id="grupo-home">
-          <div class="visual">
-            <img class="fallback" alt="" width="700" height="460" src="images/grupo-lar.jpg" />
-            <div class="meta">
-              <span class="tag">Nº 01 / Casa &amp; utilidades</span>
-              <span class="tag status"><span class="dot"></span> Grupo</span>
-            </div>
-            <div class="content">
-              <h2>Achadinhos para seu Lar</h2>
-              <p>A missão aqui é deixar a sua casa linda gastando pouco.</p>
-            </div>
-          </div>
-          <ul class="cats" aria-label="O que você encontra no grupo">
-            <li>Decoração</li>
-            <li>Cozinha</li>
-            <li>Organização</li>
-            <li>Utilidades domésticas</li>
-            <li>E muito mais</li>
-            <li class="hook">Achadinho bom acaba rápido — aqui ele chega primeiro.</li>
-          </ul>
-          <a class="join" href="https://chat.whatsapp.com/LOCOwYWdhVv2HArxDI9Aln?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Entrar no grupo Achadinhos para seu Lar">
-            Entrar no grupo <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <div class="group-foot">
-            <span>Ofertas todos os dias</span>
-            <span>Acesso gratuito</span>
-          </div>
-        </article>
+      <section aria-labelledby="grupos-title">
+        <div class="section-head reveal">
+          <div class="micro">01 — <span id="count">02</span> grupos disponíveis</div>
+          <h2 id="grupos-title">Qual é a sua vibe?</h2>
+        </div>
 
-        <!-- Grupo 02: TCH (tecnologia) -->
-        <article class="group tech" id="grupo-tech">
-          <div class="visual">
-            <img class="fallback" alt="" width="700" height="460" src="images/grupo-tech.jpg" />
-            <div class="meta">
-              <span class="tag">Nº 02 / Tecnologia</span>
-              <span class="tag status"><span class="dot"></span> Grupo</span>
+        <div class="groups" id="grupos">
+          <!-- Grupo 01: Achadinhos para seu Lar -->
+          <article class="group home reveal" id="grupo-lar">
+            <div class="visual">
+              <img class="photo" alt="" width="700" height="460" src="images/grupo-lar.jpg" />
+              <div class="meta">
+                <span class="tag">Nº 01 / Casa &amp; utilidades</span>
+                <span class="tag"><span class="dot live"></span>Ativo</span>
+              </div>
+              <div class="content">
+                <h3>Achadinhos para seu Lar</h3>
+                <p>A missão aqui é deixar a sua casa linda gastando pouco.</p>
+              </div>
             </div>
-            <div class="content">
-              <h2>Ofertas Tech</h2>
-              <p>A missão aqui é te ajudar a ter a tecnologia que você quer pagando bem menos.</p>
+            <ul class="cats" aria-label="O que você encontra no grupo">
+              <li>Decoração</li>
+              <li>Cozinha</li>
+              <li>Organização</li>
+              <li>Utilidades domésticas</li>
+              <li>E muito mais</li>
+              <li class="hook">Achadinho bom acaba rápido — aqui ele chega primeiro.</li>
+            </ul>
+            <a class="join" href="https://chat.whatsapp.com/LOCOwYWdhVv2HArxDI9Aln?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Entrar no grupo Achadinhos para seu Lar (abre o WhatsApp)">
+              Entrar no grupo <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <div class="group-foot">
+              <span>Ofertas todos os dias</span>
+              <span>Acesso gratuito</span>
             </div>
-          </div>
-          <ul class="cats" aria-label="O que você encontra no grupo">
-            <li>Celulares</li>
-            <li>Fones</li>
-            <li>Notebooks</li>
-            <li>Games</li>
-            <li>Smartwatches</li>
-            <li>Acessórios</li>
-            <li class="hook">Oferta tech boa esgota rápido — aqui ela chega primeiro.</li>
-          </ul>
-          <a class="join" href="https://chat.whatsapp.com/KT9Q3pWwPSYBCJ3Hi8jOq5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Entrar no grupo Ofertas Tech">
-            Entrar no grupo <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <div class="group-foot">
-            <span>Ofertas todos os dias</span>
-            <span>Acesso gratuito</span>
-          </div>
-        </article>
+          </article>
 
-        <!-- Para criar outro nicho, duplique um article, altere o conteúdo e atualize a contagem no cabeçalho. -->
+          <!-- Grupo 02: Ofertas Tech -->
+          <article class="group tech reveal" id="grupo-tech">
+            <div class="visual">
+              <img class="photo" alt="" width="700" height="460" src="images/grupo-tech.jpg" />
+              <div class="meta">
+                <span class="tag">Nº 02 / Tecnologia</span>
+                <span class="tag"><span class="dot live"></span>Ativo</span>
+              </div>
+              <div class="content">
+                <h3>Ofertas Tech</h3>
+                <p>A missão aqui é te ajudar a ter a tecnologia que você quer pagando bem menos.</p>
+              </div>
+            </div>
+            <ul class="cats" aria-label="O que você encontra no grupo">
+              <li>Celulares</li>
+              <li>Fones</li>
+              <li>Notebooks</li>
+              <li>Games</li>
+              <li>Smartwatches</li>
+              <li>Acessórios</li>
+              <li class="hook">Oferta tech boa esgota rápido — aqui ela chega primeiro.</li>
+            </ul>
+            <a class="join" href="https://chat.whatsapp.com/KT9Q3pWwPSYBCJ3Hi8jOq5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Entrar no grupo Ofertas Tech (abre o WhatsApp)">
+              Entrar no grupo <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <div class="group-foot">
+              <span>Ofertas todos os dias</span>
+              <span>Acesso gratuito</span>
+            </div>
+          </article>
+
+          <!-- Para criar outro nicho, duplique um article, altere o conteúdo e atualize a contagem (id="count"). -->
+        </div>
+
+        <div class="future reveal">
+          <span class="future-icon" aria-hidden="true">+</span>
+          <div>
+            <h3>Novos grupos em breve</h3>
+            <p>Mais nichos, mais achados e mais economia.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Como funciona -->
+      <section aria-labelledby="como-title">
+        <div class="section-head reveal">
+          <div class="micro">02 — Simples assim</div>
+          <h2 id="como-title">Como funciona</h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal">
+            <h3>Escolha seu grupo</h3>
+            <p>Casa ou tecnologia? Entre em um ou nos dois, é grátis.</p>
+          </li>
+          <li class="reveal">
+            <h3>Receba as ofertas</h3>
+            <p>Todo dia as promoções garimpadas chegam direto no seu WhatsApp.</p>
+          </li>
+          <li class="reveal">
+            <h3>Compre na loja</h3>
+            <p>Gostou? Toque no link e finalize a compra direto no site da loja.</p>
+          </li>
+        </ol>
       </section>
 
       <!-- Segurança -->
-      <section class="safety" aria-labelledby="safety-title">
-        <h3 id="safety-title"><span class="ic ok" aria-hidden="true">🔒</span> Pra sua segurança</h3>
+      <section class="safety reveal" aria-labelledby="seg-title">
+        <div class="section-head">
+          <div class="micro">03 — Confiança</div>
+          <h2 id="seg-title">Pra sua segurança</h2>
+        </div>
         <ul>
           <li>
             <span class="ic ok" aria-hidden="true">✓</span>
@@ -648,12 +1214,54 @@
         </ul>
       </section>
 
-      <!-- Novos grupos -->
-      <section class="future">
-        <span class="future-icon" aria-hidden="true">+</span>
-        <div>
-          <h3>Novos grupos em breve</h3>
-          <p>Mais nichos, mais achados e mais economia.</p>
+      <!-- Perguntas frequentes -->
+      <section class="faq" aria-labelledby="faq-title">
+        <div class="section-head reveal">
+          <div class="micro">04 — Dúvidas</div>
+          <h2 id="faq-title">Perguntas frequentes</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>Precisa pagar alguma coisa?</summary>
+            <p>Não. Entrar e participar dos grupos é 100% gratuito.</p>
+          </details>
+          <details>
+            <summary>Onde eu faço a compra?</summary>
+            <p>Direto no site da loja. A gente só mostra onde está o melhor preço — você toca no link e compra normalmente, com a garantia e o atendimento da própria loja.</p>
+          </details>
+          <details>
+            <summary>Vou receber muitas mensagens?</summary>
+            <p>As ofertas chegam ao longo do dia. Se preferir, é só silenciar o grupo e dar uma olhada quando quiser — as promoções ficam lá esperando por você.</p>
+          </details>
+          <details>
+            <summary>Posso sair quando quiser?</summary>
+            <p>Claro! É só sair do grupo pelo próprio WhatsApp, a qualquer momento.</p>
+          </details>
+          <details>
+            <summary>Alguém vai me chamar no privado?</summary>
+            <p>Nunca. Ninguém da administração chama no privado. Se receber uma mensagem assim dizendo ser da Descontaê, é golpe: não clique em links e não passe seus dados.</p>
+          </details>
+          <details>
+            <summary>Como vocês ganham dinheiro?</summary>
+            <p>Alguns links são de afiliados: a loja pode nos pagar uma pequena comissão quando você compra por eles, sem nenhum custo extra pra você.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Chamada final -->
+      <section class="final reveal">
+        <div class="micro">Entre grátis · Saia quando quiser</div>
+        <h2>O próximo achadinho pode ser seu.</h2>
+        <p>Escolha seu grupo e comece a economizar ainda hoje.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://chat.whatsapp.com/LOCOwYWdhVv2HArxDI9Aln?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></svg>
+            Achadinhos para seu Lar
+          </a>
+          <a class="btn purple" href="https://chat.whatsapp.com/KT9Q3pWwPSYBCJ3Hi8jOq5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5" /><path d="M11 18h2" /></svg>
+            Ofertas Tech
+          </a>
         </div>
       </section>
 
@@ -661,8 +1269,51 @@
       <footer>
         <img class="footer-logo" alt="Descontaê" src="images/logo-texto.png" />
         <span class="micro">Entre grátis · WhatsApp</span>
-        <small>Podemos receber comissões por compras realizadas através de links de afiliados.</small>
+        <small>
+          A Descontaê não vende produtos: indicamos ofertas de lojas parceiras. Preços e disponibilidade podem mudar a qualquer momento, confira sempre no site da loja.
+          Podemos receber comissões por compras realizadas através de links de afiliados.
+        </small>
       </footer>
     </main>
+
+    <!-- Botão fixo no celular: some quando os grupos estão na tela -->
+    <a class="sticky" href="#grupos" id="sticky">Escolher meu grupo grátis <span aria-hidden="true">↓</span></a>
+
+    <script>
+      (function () {
+        document.documentElement.classList.add('js');
+        var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+        var watch = Array.prototype.slice.call(document.querySelectorAll('#grupos, .final'));
+        var sticky = document.getElementById('sticky');
+        var ticking = false;
+
+        function inView(el, margin) {
+          var r = el.getBoundingClientRect();
+          var h = window.innerHeight || document.documentElement.clientHeight;
+          return r.top < h - margin && r.bottom > margin;
+        }
+
+        function update() {
+          ticking = false;
+          // Animação de entrada
+          reveals = reveals.filter(function (el) {
+            if (inView(el, 40)) { el.classList.add('in'); return false; }
+            return true;
+          });
+          // Esconde o botão fixo quando os grupos ou a chamada final estão na tela
+          sticky.classList.toggle('hide', watch.some(function (el) { return inView(el, 0); }));
+        }
+
+        function onScroll() {
+          if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+        // Garantia: nada fica escondido se algo falhar
+        setTimeout(function () { reveals.forEach(function (el) { el.classList.add('in'); }); }, 4000);
+      })();
+    </script>
   </body>
 </html>
